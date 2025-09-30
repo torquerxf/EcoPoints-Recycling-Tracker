@@ -11,6 +11,7 @@ public class EcoPointsRecyclingTracker {
 
     // main method
     public static void main(String[] args) {
+        loadHouseholdsFromFile();
         boolean running = true;
         while(running) {
             System.out.println("\n=== EcoPoints Recycling Tracker ===");
@@ -25,6 +26,31 @@ public class EcoPointsRecyclingTracker {
             String choice = scanner.nextLine();
 
             // switch case statements
+            switch (choice) {
+                case "1":
+                    registerHousehold();
+                    break;
+                case "2":
+                    logRecyclingEvent();
+                    break;
+                case "3":
+                    displayHouseholds();
+                    break;
+                case "4":
+                    displayHouseholdEvents();
+                    break;
+                case "5":
+                    generateReports();
+                    break;
+                case "6":
+                    saveHouseholdsToFile();
+                    running = false;
+                    System.out.println("Data saved. Goodbye!");
+                    break;
+            
+                default:
+                    System.out.println("Inavlid choice. Please select 1-6.");
+            }
         }
     }
 
@@ -99,7 +125,26 @@ public class EcoPointsRecyclingTracker {
     }
 
     private static void displayHouseholds() {
-        // prompt the user to enter household ID
+       // check if teh households map is empty
+       if (households.isEmpty()) {
+            System.out.println("No households registered.");
+            return;
+       }
+
+       // if there are households, print a header first
+       System.out.println("\nRegistered households:");
+
+       // loop through each household
+       for (Household h : households.values()) {
+            System.out.println("Id: " + h.getId() +
+                                ", Name: " + h.getName() +
+                                ", Address: " + h.getAddress() +
+                                ", Joined: " + h.getJoinDate()
+            );                      
+       }
+    }
+    private static void displayHouseholdEvents() {
+         // prompt the user to enter household ID
         System.out.println("Enter household ID: ");
         String id = scanner.nextLine().trim(); // Read and trim input
 
@@ -128,6 +173,7 @@ public class EcoPointsRecyclingTracker {
             System.out.println("Total EcoPoints: " + household.getTotalPoints());
         }
     }
+
     private static void generateReports() {
         // check if there are any households registered
         if (households.isEmpty()) {
